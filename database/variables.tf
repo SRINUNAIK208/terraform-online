@@ -5,3 +5,9 @@ variable "project" {
 variable "env"{
     default = "dev"
 }
+variable "zone_id"{
+    default = "Z015836420QXKPQHAMAHX"
+}
+variable "zone_name"{
+    default = "srinunaik.online"
+}
