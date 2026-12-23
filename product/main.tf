@@ -10,7 +10,7 @@ resource "aws_lb_target_group" "product" {
     healthy_threshold = 3
     interval = 5 
     matcher = "0"
-    path = "/AWS.ALB/healthcheck"
+    path = "/grpc.health.v1.Health/Check"
     port = 3550
     protocol = "HTTP"
     timeout = 3
