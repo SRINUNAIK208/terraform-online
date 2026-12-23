@@ -13,3 +13,13 @@ resource "aws_ssm_parameter" "bastion_sg_id" {
   type  = "String"
   value = module.bastion.sg_id
 }
+resource "aws_ssm_parameter" "redis_sg_id" {
+  name  = "/${var.project}/${var.env}/redis_sg_id"
+  type  = "String"
+  value = module.redis.sg_id
+}
+resource "aws_ssm_parameter" "product_sg_id" {
+  name  = "/${var.project}/${var.env}/product_sg_id"
+  type  = "String"
+  value = module.product.sg_id
+}

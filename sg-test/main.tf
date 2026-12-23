@@ -93,6 +93,15 @@ resource "aws_security_group_rule" "bastion_redis" {
   security_group_id = module.redis.sg_id
 }
 
+resource "aws_security_group_rule" "bastion_redis_6379" {
+  type              = "ingress"
+  from_port         = 6379
+  to_port           = 6379
+  protocol          = "tcp"
+  source_security_group_id = module.bastion.sg_id
+  security_group_id = module.redis.sg_id
+}
+
 resource "aws_security_group_rule" "bastion_cart" {
   type              = "ingress"
   from_port         = 22
