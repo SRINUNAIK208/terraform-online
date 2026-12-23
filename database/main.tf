@@ -22,7 +22,7 @@ resource "terraform_data" "bootstrap" {
     type        = "ssh"
     user        = "ec2-user" # Use "ubuntu" for Ubuntu AMIs
     password    = "DevOps321"
-    host        =  aws_instance.redis.public_ip
+    host        =  aws_instance.redis.private_ip
     timeout     = "5m"
   }
 
@@ -33,8 +33,8 @@ resource "terraform_data" "bootstrap" {
 
    provisioner "remote-exec" {
     inline = [
-      "sudo chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh" redis
+      "chmod +x /tmp/bootstrap.sh",
+      "sudo sh /tmp/bootstrap.sh redis" 
     ]
   }
 }
@@ -44,5 +44,5 @@ resource "aws_route53_record" "redis" {
   name    = "redis-${var.env}.${var.zone_name}"
   type    = "A"
   ttl     = 300
-  records = aws_instance.redis.private_ip
+  records = [aws_instance.redis.private_ip]
 }
