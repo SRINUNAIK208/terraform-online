@@ -11,3 +11,21 @@ data "aws_ssm_parameter" "private_subnet_ids" {
 data "aws_ssm_parameter" "backend_alb_listener_arn" {
   name = "/${var.project}/${var.env}/backend_alb_listener_arn"
 }
+data "aws_ami" "joindevops" {
+  owners           = ["973714476881"]
+
+  filter {
+    name   = "name"
+    values = ["Redhat-9-DevOps-Practice"]
+  }
+
+  filter {
+    name   = "root-device-type"
+    values = ["ebs"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
