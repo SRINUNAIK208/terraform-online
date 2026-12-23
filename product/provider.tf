@@ -7,7 +7,7 @@ terraform {
   }
    backend "s3" {
     bucket       = "amazon-online-boutique" # Must already exist
-    key          = "sg-online-boutique"
+    key          = "product-online-boutique"
     region       = "us-east-1"
     encrypt      = true
     use_lockfile = true # Creates a temporary .tflock file during runs
