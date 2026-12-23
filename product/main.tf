@@ -9,7 +9,7 @@ resource "aws_lb_target_group" "product" {
   health_check {
     healthy_threshold = 3
     interval = 5 
-    matcher = "200-299"
+    matcher = "0"
     path = "/AWS.ALB/healthcheck"
     port = 3550
     protocol = "HTTP"
