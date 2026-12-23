@@ -12,7 +12,7 @@ resource "aws_lb_target_group" "product" {
     matcher = "200-299"
     path = "/AWS.ALB/healthcheck"
     port = 3550
-    protocol = 
+    protocol = "HTTP"
     timeout = 3
     unhealthy_threshold = 2
 
