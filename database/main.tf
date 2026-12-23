@@ -45,4 +45,5 @@ resource "aws_route53_record" "redis" {
   type    = "A"
   ttl     = 300
   records = [aws_instance.redis.private_ip]
+  allow_overwrite = true
 }
