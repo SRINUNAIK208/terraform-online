@@ -6,7 +6,7 @@ resource "aws_instance" "redis" {
   
 
   tags =merge(
-    local.commin_tags,
+    local.common_tags,
     { 
         Name = "${var.project}-${var.env}-redis"
     }
