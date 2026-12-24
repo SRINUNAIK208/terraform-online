@@ -9,7 +9,7 @@ resource "aws_lb" "frontend_alb" {
   
 
   tags = merge(
-    local.commin_tags,
+    local.common_tags,
     {
         Name = "${var.project}-${var.env}-frontend-alb"
     }
@@ -19,10 +19,10 @@ resource "aws_lb" "frontend_alb" {
 resource "aws_lb_listener" "frontend_alb" {
   load_balancer_arn = aws_lb.frontend_alb.arn
   port              = "443"
-  protocol          = "TLS"
+  protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
-  certificate_arn   = "arn:aws:iam::187416307283:server-certificate/test_cert_rab3wuqwgja25ct3n4jdj2tzu4"
-  alpn_policy       = "HTTP2Preferred"
+  certificate_arn   = "arn:aws:acm:us-east-1:388343452532:certificate/be29b71d-4597-412f-8f84-8f8266ae6d81"
+  
 
   default_action {
     type = "fixed-response"
@@ -33,4 +33,20 @@ resource "aws_lb_listener" "frontend_alb" {
       status_code  = "200"
     }
   }
+}
+
+
+
+resource "aws_route53_record" "frontend_alb" {
+  zone_id = var.zone_id
+  name    = "frontend-dev.${var.zone_name}"
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.frontend_alb.dns_name
+    zone_id                = aws_lb.frontend_alb.zone_id
+    evaluate_target_health = true
+    
+  }
+  allow_overwrite = true
 }
